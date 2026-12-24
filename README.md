@@ -17,37 +17,40 @@ enterprise systems from design to production for 30+ Fortune 500 customers.
 Two agents handle account lockouts and access requests for a fictional life sciences company. One is a Claude
 agent in Python, the other runs in ServiceNow AI Agent Studio.
 
-- **The problem:** give an agent real autonomy without losing control of it.
-- **The design:** the risk level decides who acts. The agent unlocks an account alone after an identity check,
-  a manager approves standard access, and people decide on validated systems. No agent can grant access.
-- **The proof:** identity and approval rules live in code instead of the prompt, every action is audited, and
-  code grades the evals. [Read the case study](https://github.com/arunsaravanen/servicenow-ai-agents/blob/main/docs/case-study.md).
+I wanted to give an agent real autonomy without losing control of it, so the risk level decides who acts. The
+agent unlocks an account alone after an identity check, a manager approves standard access, and people decide on
+validated systems. No agent can grant access.
+
+Identity and approval rules live in code instead of the prompt, every action is audited, and code grades the
+evals. [Read the case study](https://github.com/arunsaravanen/servicenow-ai-agents/blob/main/docs/case-study.md).
 
 ### [Practice Memory](https://github.com/arunsaravanen/practice-memory)
 
 Delivery lessons stored in ServiceNow, one per record, that Claude answers from through a custom MCP server.
 
-- **The problem:** teams solve the same problem twice because the first fix stayed in someone's head.
-- **The design:** answers cite their notes and name a person to ask. Claude can only save drafts, and a
-  person publishes them.
-- **The proof:** 45 test questions, 20 of them traps with no answer in the notes. My first score was measuring
-  the wrong step, and [the write-up shows how I found out](https://github.com/arunsaravanen/practice-memory/blob/main/docs/results.md).
+Teams solve the same problem twice because the first fix stayed in someone's head. Here, answers cite their
+notes and name a person to ask. Claude can only save drafts, and a person publishes them.
+
+I test it with 45 questions, 20 of them traps with no answer in the notes. My first score was measuring the wrong
+step, and [the write-up shows how I found out](https://github.com/arunsaravanen/practice-memory/blob/main/docs/results.md).
 
 ### [ServiceNow docs MCP server](https://github.com/arunsaravanen/sn-docs-mcp)
 
 A local MCP server that lets Claude answer ServiceNow product questions from the public docs.
 
-- **The problem:** a product answer is hard to use without its source and its release.
-- **The design:** search by release, a link for each claim, my own tested notes kept apart from the docs, and
-  "Not in the docs" when nothing covers the question.
+A product answer is hard to use without its source and its release. This server searches by release, links each
+claim, and keeps my own tested notes apart from the docs. When nothing covers the question, it says "Not in the
+docs".
 
-**Also running, in a private repo:** Clew, a personal agent that picks my one next step across projects. Plain
-code makes the default pick, the model words the answer, and the model has no tools.
+### Clew (private repo)
+
+A personal agent I run to pick my one next step across projects. Plain code makes the default pick and the model,
+which has no tools, words the answer.
 
 ## How I build
 
 1. Decide what plain code can handle before giving the model a tool.
-2. Enforce limits in code and permissions. A prompt is guidance, not a control.
+2. Enforce limits in code and permissions. A prompt can only guide.
 3. Keep a person on any step that is hard to undo.
 4. Test the refusals as hard as the answers.
 5. Write down what failed and what the numbers can't tell you.
